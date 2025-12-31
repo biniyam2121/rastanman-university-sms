@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Login Test - Rastanman University</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .login-box {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        input:focus, select:focus {
+            border-color: #667eea;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        .demo-creds {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+            border-left: 4px solid #667eea;
+        }
+        .demo-creds h3 {
+            margin-top: 0;
+            color: #333;
+        }
+        .cred-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 3px;
+            cursor: pointer;
+            border: 1px solid #ddd;
+        }
+        .cred-item:hover {
+            background: #e9ecef;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h1>🎓 Rastanman University<br>Simple Login Test</h1>
+        
+        <form action="php/login.php" method="POST">
+            <div class="form-group">
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="role">Role:</label>
+                <select id="role" name="role" required>
+                    <option value="">Select Role</option>
+                    <option value="admin">admin</option>
+                    <option value="teacher">teacher</option>
+                    <option value="student">student</option>
+                </select>
+            </div>
+            
+            <button type="submit">🚀 Login Now</button>
+        </form>
+        
+        <div class="demo-creds">
+            <h3>📋 Demo Credentials (Click to Fill)</h3>
+            
+            <div class="cred-item" onclick="fillForm('admin', 'admin123', 'admin')">
+                <strong>👨‍💼 Administrator</strong><br>
+                Username: admin | Password: admin123
+            </div>
+            
+            <div class="cred-item" onclick="fillForm('teacher', 'teacher123', 'teacher')">
+                <strong>👨‍🏫 Teacher (Biniyam Birhane MSc)</strong><br>
+                Username: teacher | Password: teacher123
+            </div>
+            
+            <div class="cred-item" onclick="fillForm('student', 'student123', 'student')">
+                <strong>👨‍🎓 Student</strong><br>
+                Username: student | Password: student123
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function fillForm(username, password, role) {
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = password;
+            document.getElementById('role').value = role;
+        }
+    </script>
+</body>
+</html>

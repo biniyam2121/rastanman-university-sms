@@ -1,0 +1,80 @@
+# Environment and configuration files
+.env
+.env.local
+.env.production
+config.local.php
+
+# Database backups and dumps
+*.sql.backup
+*.sql.bak
+database_backup/
+
+# Uploaded files (keep directory structure but ignore content)
+uploads/*
+!uploads/.gitkeep
+
+# Logs
+*.log
+logs/
+error.log
+access.log
+
+# Cache files
+cache/
+tmp/
+temp/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Composer dependencies (if using Composer)
+vendor/
+composer.lock
+
+# Node modules (if using npm/yarn)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build files
+dist/
+build/
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Session files
+sessions/
+
+# Development files
+test.php
+debug.php
+phpinfo.php
+
+# Documentation build files
+docs/_build/
+
+# Coverage reports
+coverage/
+*.coverage
+
+# Temporary files
+*.tmp
+*.temp
