@@ -92,6 +92,38 @@ session_start();
                         Access Dashboard
                     </span>
                 </button>
+
+                <!-- Registration Link -->
+                <div style="text-align: center; margin: 20px 0; padding: 15px; background: rgba(102, 126, 234, 0.1); border-radius: 10px; border: 2px solid #667eea;">
+                    <p style="color: #667eea; margin: 0 0 10px 0; font-size: 16px; font-weight: 600;">
+                        <i class="fas fa-user-plus"></i>
+                        Don't have an account? 
+                        <a href="register.php" style="color: #667eea; text-decoration: none; font-weight: 700; text-transform: uppercase;">
+                            Register Here
+                        </a>
+                    </p>
+                    <p style="color: #666; margin: 0; font-size: 14px;">
+                        Create your student or teacher account
+                    </p>
+                </div>
+
+                <!-- Error Messages -->
+                <?php if (isset($_SESSION['login_error'])): ?>
+                    <div style="background: linear-gradient(135deg, #fa709a, #fee140); color: white; padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: center;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <?php echo htmlspecialchars($_SESSION['login_error']); ?>
+                    </div>
+                    <?php unset($_SESSION['login_error']); ?>
+                <?php endif; ?>
+
+                <!-- Success Messages -->
+                <?php if (isset($_SESSION['registration_success'])): ?>
+                    <div style="background: linear-gradient(135deg, #43e97b, #38f9d7); color: white; padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: center;">
+                        <i class="fas fa-check-circle"></i>
+                        <?php echo htmlspecialchars($_SESSION['registration_success']); ?>
+                    </div>
+                    <?php unset($_SESSION['registration_success']); ?>
+                <?php endif; ?>
                 
                 <div class="demo-section">
                     <div class="demo-header">

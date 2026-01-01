@@ -21,8 +21,25 @@ try {
     $pdo = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4", DB_USER, DB_PASS);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+    
+    // Test the connection
+    $pdo->query("SELECT 1");
+    
 } catch(PDOException $e) {
-    die("Database connection failed: " . $e->getMessage());
+    // Try to create database if it doesn't exist
+    try {
+        $pdo_temp = new PDO("mysql:host=" . DB_HOST . ";charset=utf8mb4", DB_USER, DB_PASS);
+        $pdo_temp->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo_temp->exec("CREATE DATABASE IF NOT EXISTS " . DB_NAME);
+        
+        // Now try to connect to the created database
+        $pdo = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME . ";charset=utf8mb4", DB_USER, DB_PASS);
+        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+        
+    } catch(PDOException $e2) {
+        die("Database connection failed: " . $e2->getMessage() . "<br><br>Please ensure:<br>1. XAMPP is running<br>2. MySQL service is started<br>3. Database 'rastanman_sms' exists<br><br><a href='setup_database.php'>Click here to setup database</a>");
+    }
 }
 
 // Utility functions

@@ -32,7 +32,7 @@ $full_name = $_SESSION['full_name'] ?? 'System Administrator';
                 <li><a href="students.php"><span><i class="fas fa-user-graduate"></i> Students</span></a></li>
                 <li><a href="teachers.php"><span><i class="fas fa-chalkboard-teacher"></i> Teachers</span></a></li>
                 <li><a href="courses.php"><span><i class="fas fa-book"></i> Courses</span></a></li>
-                <li><a href="attendance.php"><span><i class="fas fa-calendar-check"></i> Attendance</span></a></li>
+                <li><a href="user_management.php"><span><i class="fas fa-users-cog"></i> User Management</span></a></li>
                 <li><a href="reports.php"><span><i class="fas fa-chart-bar"></i> Reports</span></a></li>
             </ul>
             <div class="nav-user">

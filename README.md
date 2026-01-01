@@ -262,9 +262,10 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 👨‍💻 Author
 
-**Biniyam Birhane Ashine**
-- GitHub: [@BiniyamBirhaneAshine](https://github.com/BiniyamBirhaneAshine)
-- Email: biniyam.birhane@rastanman.edu.et
+**Biniyam Birhane**
+- GitHub: [@biniyam2121](https://github.com/biniyam2121)
+- LinkedIn: [Biniyam Birhane](https://www.linkedin.com/in/biniyam-birhane-81935a388)
+- Email: bbiniyam887@gmail.com
 
 ## 🙏 Acknowledgments
 
